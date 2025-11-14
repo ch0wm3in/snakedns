@@ -1,0 +1,30 @@
+[project]
+name = "snakedns"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dnspython>=2.8.0",
+    "typer>=0.20.0",
+]
+
+[project.scripts]
+snakedns = "snake_dns.cli:app"
+
+
+[build-system]
+requires = ["setuptools>=80.9.0", "setuptools-scm>=8.3.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+# can be empty if no extra settings are needed, presence enables setuptools-scm
+# Workaround: Set fallback version to avoid failure when a .git folder is absent. Needed for dependabot, or setuptools-scm will fail when
+# there is an actual update and dependabot calls uv lock, which triggers a build.
+fallback_version = "0.0.0"
+version_file = "src/snake_dns/_version.py"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["*"]
+namespaces = false
